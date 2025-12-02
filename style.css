@@ -1,0 +1,267 @@
+/* --- Professional Blood Bank Styles --- */
+
+:root {
+  --primary-color: #d32f2f; /* Deep Red for brand */
+  --secondary-color: #b71c1c; /* Darker Red for hover/active */
+  --text-dark: #263238;
+  --text-light: #f5f5f5;
+  --background-light: #ffffff;
+  --background-grey: #f0f0f0;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--background-grey);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* Hero */
+.hero {
+  padding: 1.6rem;
+  background: linear-gradient(135deg, rgba(211,47,47,0.06), rgba(233,30,99,0.03));
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hero .cta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.card-form {
+  padding-top: 0.5rem;
+}
+
+.tab {
+  background: transparent;
+  border: 1px solid #eee;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tab.active {
+  background: var(--primary-color);
+  color: var(--text-light);
+  border-color: rgba(0,0,0,0.06);
+}
+
+.admin-section table th, .admin-section table td {
+  padding: 0.6rem 0.8rem;
+}
+
+/* Header & Navigation */
+header {
+  background: var(--primary-color);
+  color: var(--text-light);
+  padding: 1.2rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+nav a {
+  color: var(--text-light);
+  margin-left: 1.5rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffcdd2; /* Lighter red on hover */
+}
+
+/* Main Layout */
+main {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  #homepage-grid {
+    grid-template-columns: 2fr 1fr; /* Inventory wider than Requests */
+  }
+  main.form-page {
+    max-width: 700px;
+  }
+}
+
+/* Section Cards */
+section {
+  background: var(--background-light);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+section h2 {
+  color: var(--primary-color);
+  margin-top: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--background-grey);
+}
+
+/* Forms */
+form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media(min-width: 600px) {
+  form {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  .full-width {
+    grid-column: 1 / -1; /* Make button and message span all columns */
+  }
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+input, select {
+  padding: 0.75rem 1rem;
+  width: 100%;
+  margin-top: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+  outline: none;
+}
+
+/* Button */
+button {
+  background: var(--primary-color);
+  color: var(--text-light);
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.1s;
+}
+
+button:hover {
+  background: var(--secondary-color);
+}
+
+button:active {
+  transform: scale(0.99);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden; /* For rounded corners */
+}
+
+thead {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+}
+
+th, td {
+  padding: 1rem 1.5rem;
+  text-align: left;
+}
+
+th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--background-grey);
+}
+
+tbody tr:hover {
+  background-color: #ffebee; /* Lightest red on hover */
+}
+
+/* Lists (Recent Requests) */
+#requests-list {
+  list-style: none;
+  padding: 0;
+}
+
+#requests-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px dashed #e0e0e0;
+  font-size: 0.95rem;
+}
+
+#requests-list li:last-child {
+  border-bottom: none;
+}
+
+/* Messages */
+.message {
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+  opacity: 0; /* Hidden by default, will fade in */
+  transition: opacity 0.5s;
+}
+
+.message.success {
+  background-color: #e8f5e9; /* Light Green */
+  color: #2e7d32; /* Dark Green */
+  border: 1px solid #c8e6c9;
+  opacity: 1;
+}
+
+.message.error {
+  background-color: #ffebee; /* Light Red */
+  color: #c62828; /* Dark Red */
+  border: 1px solid #ffcdd2;
+  opacity: 1;
+}
+
+/* status badges for inventory rows */
+.red { color: #b71c1c; font-weight:700; }
+.orange { color: #ef6c00; font-weight:700; }
+.green { color: #2e7d32; font-weight:700; }
+
+/* small responsive adjustments */
+@media(max-width:599px) {
+  header { padding: 1rem; }
+  header h1 { font-size: 1.1rem; }
+  nav a { margin-left: 0.6rem; font-size: 0.9rem; }
+}
